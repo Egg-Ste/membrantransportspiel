@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Membrantransport – Teamspiel</title>
+<style>
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/Nunito-latin-ext-0.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/Nunito-latin-1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/Nunito-latin-ext-0.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/Nunito-latin-1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/Nunito-latin-ext-0.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/Nunito-latin-1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Patrick Hand';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/PatrickHand-latin-ext-2.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Patrick Hand';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/PatrickHand-latin-3.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* VOICE: freundlich, klar, Klassenzimmer – Spiel am Tisch, nicht App-Spielerei
+   IDEA: das laminierte Spielbrett aus dem Karton – Membranstreifen, Legekärtchen, Hinweisstapel, Flammen-Leiste
+   PICTURE: das Membranbrett selbst mit den gezeichneten Proteinen, groß oben
+   COLOUR and TYPE: Außenmedium-Türkis, Cytoplasma-Rosa, Flammenrot als Akzent; Patrick Hand + Nunito
+   LAYOUT: Statusleiste, Brett mit Beschriftungsreihen, Vorrat darunter, Aktionen unten rechts */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121a1c);--card:light-dark(#f3f8f8,#1b2628);--ink:light-dark(#1c2426,#e9efef);--mut:light-dark(#5b6a6d,#9fb0b2);--line:light-dark(#cfdcdd,#33464a);--teal:#2a8c8a;--teal2:light-dark(#d7efee,#1d3a3a);--pink:light-dark(#f6e4f2,#3a2636);--fire:#e2492b;--ok:#2f8f4e;--hand:'Patrick Hand',ui-rounded,'Comic Sans MS',cursive}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:var(--hand);font-weight:400;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,48px);text-wrap:balance}h2{font-size:30px}h3{font-size:23px}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:6px 14px}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+button.pri{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:800}
+button.fire{background:var(--fire);border-color:var(--fire);color:#fff;font-weight:800}
+button:disabled{opacity:.45;cursor:default}
+.wrap{max-width:1240px;margin:0 auto;padding:12px max(2vw,10px) 28px}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;font-family:var(--hand);font-size:20px}
+.steps span{padding:2px 12px;border-radius:99px;border:2px dashed var(--line);color:var(--mut)}
+.steps span.on{border-style:solid;border-color:var(--teal);color:var(--ink);background:var(--teal2)}
+.steps span.done{color:var(--ok);border-color:var(--ok)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.status{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;align-items:center;background:var(--card);border-radius:16px;padding:10px 14px;margin-bottom:10px}
+.who{font-family:var(--hand);font-size:24px;white-space:nowrap}
+.who b{color:var(--teal);font-weight:400}
+.moves{display:inline-flex;gap:5px;vertical-align:middle;margin-left:8px}
+.moves i{width:14px;height:14px;border-radius:50%;background:var(--teal);display:inline-block}
+.moves i.used{background:var(--line)}
+.therm{display:flex;align-items:center;gap:10px}
+.track{flex:1;display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:2px;height:22px}
+.track i{border-radius:4px;background:var(--line)}
+.track i.hot{background:linear-gradient(#f7b23b,var(--fire))}
+.deg{font-family:var(--hand);font-size:24px;white-space:nowrap}
+.flame{width:30px;height:30px;flex:none}
+.banner{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border:3px dashed var(--teal);border-radius:16px;padding:10px 14px;margin-bottom:10px;background:var(--teal2)}
+.banner p{margin:0;font-size:17px}
+.scrollx{overflow-x:auto;padding-bottom:4px}
+.boardwrap{min-width:940px}
+.grid{display:grid;grid-template-columns:.8fr .8fr repeat(6,1.5fr);gap:0}
+.lrow>div{min-height:48px;display:flex;align-items:center;justify-content:center;padding:3px}
+.lrow .cap{grid-column:1;font-size:13px;color:var(--mut);justify-content:flex-start;line-height:1.15}
+.lslot{width:100%;min-height:42px;border:2px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;line-height:1.15;padding:3px 5px;background:transparent}
+.lslot.filled{border-style:solid;border-color:var(--teal);background:var(--teal2);font-weight:700}
+.lslot.lk{border-color:var(--ok);background:light-dark(#e5f4ea,#17301f)}
+.lslot.target{border-color:var(--fire);border-style:solid;animation:pulse 1s infinite}
+.board{position:relative;height:clamp(300px,44vh,400px);background:url(img/membran.jpg) repeat-x;background-size:auto 100%;border-radius:14px;overflow:hidden}
+.board .lbl{position:absolute;font-family:var(--hand);font-size:18px;color:#24323a;z-index:3;pointer-events:none}
+.col{position:relative;border-right:1px dashed rgba(40,60,70,.25)}
+.col:last-child{border-right:0}
+.pslot{position:absolute;left:4%;right:4%;top:24%;bottom:24%;border:3px dashed rgba(40,60,70,.45);border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.28);font-family:var(--hand);font-size:22px;color:#33454c;padding:0}
+.pslot.has{border-color:transparent;background:transparent;top:0;bottom:0;left:0;right:0;border-radius:0}
+.pslot.target,.tfield.target{border-color:var(--fire);border-style:solid;animation:pulse 1s infinite}
+.pslot.sel,.tok.sel,.chip.sel{outline:4px solid var(--fire);outline-offset:2px}
+@keyframes pulse{50%{box-shadow:0 0 0 5px rgba(226,73,43,.25)}}
+.pimg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:74%;max-width:98%;object-fit:contain;pointer-events:none}
+.pimg.wide{height:auto;width:148%;max-width:none}.col:last-child .pimg.wide{left:38%}
+.lockmark{position:absolute;right:4px;bottom:4px;z-index:4;width:24px;height:24px;border-radius:50%;background:var(--ok);color:#fff;font-size:15px;display:grid;place-items:center;font-weight:800}
+.tfield{position:absolute;left:8%;right:8%;top:2.5%;height:19%;border:2px dashed rgba(40,60,70,.45);border-radius:12px;display:flex;gap:3px;align-items:center;justify-content:center;flex-wrap:wrap;background:rgba(255,255,255,.35);padding:2px;min-height:0}
+.tfield:empty::after{content:'Teilchen';font-size:12px;color:#3b4b52}
+.tok{width:34px;height:34px;min-height:0;padding:0;border-radius:50%;border:2px solid rgba(0,0,0,.35);font:800 12px/1 Nunito,sans-serif;display:inline-grid;place-items:center;color:#fff;flex:none}
+.tok.glc{border-radius:8px;clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);width:38px;border:0;font-size:9px}
+.tok.atp{background:url(img/atp.webp) center/contain no-repeat;border:0;border-radius:0;width:44px}
+.tok.lk{outline:2px solid var(--ok)}
+.m{position:absolute;transform:translate(-50%,-50%);width:24px;height:24px;font-size:10px;pointer-events:none;z-index:2}
+.m.glc{width:30px;font-size:7px}.m.atp{width:42px;height:32px}
+.tray{margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:12px}
+.pool{background:var(--card);border-radius:16px;padding:10px 12px}
+.pool h3{font-size:20px;margin:6px 0}
+.pieces{display:flex;flex-wrap:wrap;gap:8px}
+.piece{width:86px;height:96px;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--bg);font-size:11px;line-height:1.1;gap:2px}
+.piece img,.piece svg{max-height:66px;max-width:76px;object-fit:contain}
+.chip{min-height:40px;font-size:14px;background:var(--bg);padding:4px 10px;border-radius:10px}
+.cnt{font-size:12px;color:var(--mut);margin-left:-4px;align-self:flex-end}
+.act{display:flex;flex-direction:column;gap:8px}
+.act .hintline{font-size:14px;color:var(--mut)}
+.empty{color:var(--mut);font-size:15px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;z-index:60;max-width:92vw;font-weight:600;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.modal{position:fixed;inset:0;background:rgba(10,20,22,.55);display:grid;place-items:center;z-index:50;padding:16px}
+.mcard{background:var(--bg);border-radius:20px;max-width:640px;width:100%;max-height:88vh;overflow:auto;padding:22px 24px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.hcard{border:3px dashed var(--teal);border-radius:16px;padding:16px 18px;background:var(--teal2);font-size:18px}
+.hcard .n{font-family:var(--hand);font-size:28px;color:var(--teal)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.setup{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}
+.opt{margin:12px 0}.opt>div{display:flex;gap:6px;flex-wrap:wrap}
+.opt label{font-weight:800;display:block;margin-bottom:4px}
+.opt button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.rules{background:var(--card);border-radius:16px;padding:14px 18px}
+.rules ul{padding-left:20px;margin:6px 0}.rules li{margin:4px 0}
+.hero{height:170px;background:url(img/membran.jpg) repeat-x;background-size:auto 100%;border-radius:16px;position:relative;margin:10px 0 14px;overflow:hidden}
+.hero img{position:absolute;bottom:4%;height:92%}
+details{margin-top:12px;background:var(--card);border-radius:12px;padding:8px 14px}
+summary{cursor:pointer;font-weight:800;min-height:32px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.ecard{border:2px solid var(--line);border-radius:16px;padding:14px}
+.ecard .p{font-family:var(--hand);font-size:22px;color:var(--teal)}
+.ecard ul{padding-left:18px;margin:6px 0}
+.box{border-radius:16px;padding:12px 16px;margin-top:12px;background:var(--card)}
+.box.sprint{border:3px dashed var(--fire);background:transparent}
+.hand{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.hc{border:3px solid var(--teal);border-radius:16px;padding:14px;min-height:140px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.hc.back{background:repeating-linear-gradient(45deg,var(--teal2) 0 12px,transparent 12px 24px)}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media(max-width:760px){.tray{grid-template-columns:1fr}.setup{grid-template-columns:1fr}.status{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><h1>Membrantransport – Teamspiel</h1><p>Spiel wird geladen …</p></div>
+<div id="layer"></div>
+<script>
+{
+const IMG={gradient:'img/gradient.webp',kanal:'img/kanal.webp',ionen:'img/ionen.webp',carrier:'img/carrier.webp',hpumpe:'img/hpumpe.webp',nak:'img/nak.webp',symport:'img/symport.webp'};
+const PROT={gradient:'Keil hoch/niedrig',pfeil:'Pfeil',kanal:'grünes Protein',ionen:'grünes Protein mit rotem Dreieck',carrier:'rotes Protein mit gelbem Molekül',hpumpe:'graues Protein mit H⁺',nak:'graues Protein mit Na⁺ und K⁺',symport:'rotes Protein mit Na⁺ und Glucose'};
+const PORDER=['kanal','hpumpe','gradient','symport','pfeil','carrier','nak','ionen'];
+const TOK={o2:{c:'#0b6fc0',t:'O₂'},gruen:{c:'#6aaa3f',t:''},rot:{c:'#c00000',t:''},gelb:{c:'#ffc000',t:''},h:{c:'#ef7d31',t:'H⁺'},k:{c:'#fdd2a3',t:'K⁺',ink:'#3a2a1a'},na:{c:'#5a3714',t:'Na⁺'},glc:{c:'#22406a',t:'Glucose'},atp:{c:'',t:''}};
+const TOKS=['o2','gruen','rot','gelb','h','k','na_1','na_2','glc','atp_1','atp_2'];
+const EXP={gradient:[],pfeil:['o2'],kanal:['gruen'],ionen:['rot'],carrier:['gelb'],hpumpe:['h','atp'],nak:['na','k','atp'],symport:['na','glc']};
+const SLOTOK=[['gradient'],['pfeil'],['kanal','ionen','carrier'],['kanal','ionen','carrier'],['kanal','ionen','carrier'],['hpumpe','nak'],['hpumpe','nak'],['symport']];
+const NAMES={kanal:'Kanalprotein',ionen:'Ionenkanal',carrier:'Carrier',hpumpe:'Wasserstoff-Ionen-Pumpe',nak:'Natrium-Kalium-Pumpe',symport:'Natrium-Glucose-Carrier'};
+const PORT={kanal:'Uniport',ionen:'Uniport',carrier:'Uniport',hpumpe:'Uniport',nak:'Antiport',symport:'Symport'};
+const VG={pfeil:'einfache Diffusion',kanal:'erleichterte Diffusion',ionen:'erleichterte Diffusion',carrier:'erleichterte Diffusion',hpumpe:'primär aktiver Transport',nak:'primär aktiver Transport',symport:'sekundär aktiver Transport'};
+const LABELS=[...Object.keys(NAMES).map(k=>({id:'n_'+k,row:'name',t:NAMES[k]})),
+ ...['U1','U2','U3','U4'].map(id=>({id:'p_'+id,row:'port',t:'Uniport'})),{id:'p_A',row:'port',t:'Antiport'},{id:'p_S',row:'port',t:'Symport'},
+ {id:'v_E',row:'vg',t:'einfache Diffusion'},...[1,2,3].map(i=>({id:'v_L'+i,row:'vg',t:'erleichterte Diffusion'})),...[1,2].map(i=>({id:'v_P'+i,row:'vg',t:'primär aktiver Transport'})),{id:'v_S',row:'vg',t:'sekundär aktiver Transport'}];
+const LBY=Object.fromEntries(LABELS.map(l=>[l.id,l]));
+const ROWS={name:{cap:'Name',cols:[2,3,4,5,6,7]},port:{cap:'Transportart',cols:[2,3,4,5,6,7]},vg:{cap:'Transport­vorgang',cols:[1,2,3,4,5,6,7]}};
+const MAXHEAT=25;
+// Hinweiskarten – Texte aus dem Originalspiel (Rechtschreibung minimal angepasst)
+const H={1:'Der Konzentrationsgradient gibt das Konzentrationsgefälle an. Am besten legt ihr ihn direkt zu Beginn, also zwischen Außenmedium und Cytoplasma, auf die Membran. Somit ist die Konzentration der Stoffe im Außenmedium höher als im Cytoplasma.',
+2:'Man unterscheidet allgemein zwischen passivem und aktivem Transport. Während der passive Transport keine Energie benötigt, verbraucht der aktive Transport Energie in Form von ATP (= Adenosintriphosphat), um Moleküle gegen den Konzentrationsgradienten zu transportieren.',
+3:'Zum passiven Transport zählen die einfache Diffusion durch die Zellmembran und die erleichterte Diffusion.',
+4:'Wenige Stoffe können einfach durch die Biomembran hindurch. Dazu gehören lipidlösliche Stoffe und Gase wie z. B. Sauerstoff (O₂). Das Passieren/Durchqueren der Biomembran entlang des Konzentrationsgradienten nennt man einfache Diffusion. Der Pfeil (↓) soll dies darstellen.',
+5:'Zur erleichterten Diffusion zählen die Transporte über Tunnel- bzw. Kanalproteine, gesteuerte Ionenkanäle und Carrier, die entlang des Konzentrationsgefälles ablaufen.',
+6:'Für lipidunlösliche, polare Moleküle sowie Ionen ist die Biomembran nur über integrale Membranproteine durchquerbar. Sie funktionieren für diese Stoffe wie ein Tunnel oder Kanal durch die Membran, weshalb sie auch Tunnel- oder Kanalproteine genannt werden. Da sie die Diffusion entlang des Konzentrationsgefälles möglich machen, nennt man diese Form des Transports erleichterte Diffusion.',
+7:'Ionenkanäle ermöglichen ebenfalls eine erleichterte Diffusion und sehen aus wie Kanalproteine. Allerdings lassen sie immer nur die Ionen hindurch, für die sie spezifisch sind. Fast alle Ionenkanäle können sich wie eine Tür öffnen und schließen. Eine Variante zum Öffnen des Kanals ist die elektrische Erregung des Ionenkanals (im Spiel nicht abgebildet). Eine weitere Variante ist ein chemisches Signalmolekül (z. B. ein Hormon), welches meist von außen am Ionenkanal bindet.',
+8:'Carrier bedeutet auf Deutsch so viel wie Überträger, Beförderer oder Bote. Dieses Membranprotein hat eine bestimmte Struktur, welche nur für ein oder zwei spezifische Moleküle oder Ionen passend ist. Sobald diese Moleküle/Ionen gebunden haben, verändert der Carrier seine räumliche Struktur (= Konformationsänderung) so, dass er die Moleküle/Ionen auf die andere Membranseite befördert.',
+9:'Es gibt zwei Formen des aktiven Transports: den primär aktiven und den sekundär aktiven Transport. Der primär aktive Transport verbraucht ATP, um z. B. einen gegenläufigen Konzentrationsgradienten aufrechtzuerhalten. Der sekundär aktive Transport nutzt diesen Konzentrationsgradienten, verbraucht aber keine direkte Energie.',
+10:'Ein Beispiel für den primär aktiven Transport ist die Wasserstoff-Ionen-Pumpe. Die Pumpe schleust Wasserstoff-Ionen (H⁺) unter Energieverbrauch (ATP) gegen das Konzentrationsgefälle aus der Zelle. Dadurch enthält das Cytoplasma eine geringe H⁺-Konzentration, während das Außenmedium eine hohe H⁺-Konzentration aufweist.',
+11:'Ein weiteres Beispiel für den primär aktiven Transport ist die Natrium-Kalium-Pumpe. Die Pumpe schleust Natrium-Ionen (Na⁺) unter Energieverbrauch (ATP) aus der Zelle, während sie Kalium-Ionen (K⁺) in die Zelle befördert. Dadurch enthält das Cytoplasma eine geringe Na⁺-Konzentration, während das Außenmedium eine hohe Na⁺-Konzentration aufweist.',
+12:'Der sekundär aktive Transport profitiert vom primär aktiven Transport: Der Konzentrationsgradient (Na⁺) wird genutzt, um über einen Carrier mit zwei Bindungsstellen Moleküle wie Aminosäuren und Zucker (Glucose) ohne Energieverbrauch in die Zelle zu befördern. Eine Bindungsstelle am Carrier ist für Na⁺, die andere für das zu befördernde Molekül (z. B. Glucose).',
+13:'Man unterscheidet verschiedene Transportarten: Uniport: Ein Molekül wird transportiert (z. B. H⁺-Pumpe). Symport: Zwei Moleküle werden in dieselbe Richtung transportiert (z. B. Na⁺-Glucose-Carrier). Antiport: Zwei Moleküle werden in entgegengesetzte Richtungen transportiert (z. B. Na⁺-K⁺-Pumpe).'};
+const HE={...H,
+1:H[1]+' (Merkhilfe: oben, im Außenmedium = hohe Konzentration ▸ unten, im Cytoplasma = niedrige Konzentration.)',
+2:H[2]+' Eigentlich diffundieren Stoffe von selbst zur niedriger konzentrierten Lösung. Wenn sie dorthin befördert werden sollen, wo bereits eine hohe Konzentration ist, erfordert das Energie.',
+3:H[3]+' Passiv deshalb, weil die Zelle keine Energie benötigt, um die Stoffe zu transportieren. Es passiert sozusagen „von selbst“.',
+9:'Es gibt zwei Formen des aktiven Transports: den primär aktiven und den sekundär aktiven Transport. Der primär aktive Transport verbraucht ATP (also Energie), um z. B. einen gegenläufigen Konzentrationsgradienten aufrechtzuerhalten. Der sekundär aktive Transport nutzt diesen Konzentrationsgradienten aus dem primär aktiven Transport, verbraucht aber selbst keine Energie.',
+10:H[10].replace('gegen das Konzentrationsgefälle','gegen das Konzentrationsgefälle (s. Hinweis 1)'),
+12:H[12]+' Dieser Carrier muss möglichst nah am primär aktiven Transport liegen.'};
+const TOPICS=[
+ {t:'Einfache Diffusion',w:['lipidlöslich / unpolar','Gase wie O₂','entlang des Konzentrationsgefälles','ohne Protein','passiv – ohne Energie'],a:'Lipophile, unpolare Stoffe wie Sauerstoff können die Biomembran durch einfache Diffusion durchqueren. Der Vorgang ist passiv, da die Moleküle entlang des Konzentrationsgefälles transportiert werden (ohne Energieverbrauch).'},
+ {t:'Erleichterte Diffusion',w:['Kanalprotein','Ionenkanal + Signalmolekül','Carrier + Konformationsänderung','spezifisch','entlang des Gefälles, passiv'],a:'Zur erleichterten Diffusion gehört der Transport über Kanalproteine, Ionenkanäle und Carrier. Kanalproteine reichen wie Tunnel durch die Membran. Ionenkanäle können durch ein Signalmolekül geöffnet und geschlossen werden. Carrier transportieren Moleküle durch eine Konformationsänderung durch die Membran. Der Vorgang ist passiv (ohne Energieverbrauch).'},
+ {t:'Primär aktiver Transport',w:['ATP / Energieverbrauch','gegen das Konzentrationsgefälle','H⁺-Pumpe (Uniport)','Na⁺-K⁺-Pumpe (Antiport)','Gradient aufbauen'],a:'Der primär aktive Transport befördert Moleküle unter Energieverbrauch in Form von ATP gegen das Konzentrationsgefälle. Dadurch wird für diese Moleküle ein gegenläufiges Konzentrationsgefälle erzeugt.'},
+ {t:'Sekundär aktiver Transport',w:['Na⁺-Gradient nutzen','Na⁺-Glucose-Carrier','Symport / Cotransport','keine direkte Energie','abhängig von der Na⁺-K⁺-Pumpe'],a:'Der sekundär aktive Transport nutzt das Konzentrationsgefälle, das der primär aktive Transport erzeugt hat. Dabei werden zwei Moleküle gemeinsam (Cotransport, hier Symport) in die Zelle transportiert, z. B. Na⁺ und Glucose.'}];
+// Teilchen-Anordnung im fertigen Modell (x %, y %) – nach der Lösung des Originalspiels
+const LAY={pfeil:[['o2',32,8],['o2',62,13],['o2',44,20],['o2',50,90]],kanal:[['gruen',30,8],['gruen',62,12],['gruen',46,20],['gruen',50,91]],ionen:[['rot',30,8],['rot',62,12],['rot',46,20],['rot',50,91]],carrier:[['gelb',22,8],['gelb',40,15],['gelb',30,22],['gelb',78,91]],
+ hpumpe:[['h',30,8],['h',62,11],['h',46,19],['h',35,91],['atp',66,82]],nak:[['na',30,9],['na',62,16],['k',24,88],['k',46,93],['k',66,89],['atp',76,80]],symport:[['na',18,8],['na',34,17],['glc',58,8],['glc',72,17],['na',66,92],['glc',84,90]]};
+const $=s=>document.querySelector(s);
+const KEY='membranspiel-v1';
+let S=load()||fresh();let toastT;
+function fresh(){return{screen:'setup',P:3,level:'std',mode:'one',role:'board',phase:'A',turn:1,active:1,moves:0,heat:0,read:0,pending:true,peeks:0,p:Array(8).fill(null),pl:Array(8).fill(false),t:Array.from({length:8},()=>[]),lab:{},labl:{},sel:null,seen:{},fails:0}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));return s&&s.p?s:null}catch(e){return null}}
+const ty=id=>id.split('_')[0];
+const maxMoves=()=>S.level==='easy'?4:3;
+const deg=h=>(37+h*0.2).toFixed(1).replace('.',',')+' °C';
+const owner=n=>((n-1)%S.P)+1;
+function tokHTML(id,cls='',extra='',tag='span',pos=''){const k=ty(id),d=TOK[k];if(k==='atp')return `<${tag} class="tok atp ${cls}" ${extra} style="${pos}" aria-label="ATP"></${tag}>`;return `<${tag} class="tok ${k==='glc'?'glc':''} ${cls}" ${extra} style="${pos}background:${d.c};color:${d.ink||'#fff'}" aria-label="${d.t||k}">${d.t}</${tag}>`}
+function protHTML(k,big){if(k==='pfeil')return `<svg class="pimg" viewBox="0 0 40 300" preserveAspectRatio="none" style="width:${big?18:22}px;height:84%"><path d="M20 4V262" stroke="#111" stroke-width="11"/><path d="M4 250L20 296L36 250Z" fill="#111"/></svg>`;const wide=k==='carrier'||k==='symport';return `<img class="pimg ${wide?'wide':''}" src="${IMG[k]}" alt="${PROT[k]}">`}
+function placedTokens(){const s=new Set();S.t.forEach(a=>a.forEach(o=>s.add(o.id)));return s}
+function placedLabels(){return new Set(Object.values(S.lab))}
+function flame(){return `<svg class="flame" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="#e2492b"/><path d="M12 12c1 2 3 3 3 5a3 3 0 0 1-6 0c0-1.5 1-2.5 3-5z" fill="#f7b23b"/></svg>`}
+function stepsHTML(){const ph=['A','B','C','D'],names=['Lernen & Legen','Verstehen','Erklären','Sichern'],i=ph.indexOf(S.phase==='lost'?'A':S.phase);return `<div class="steps">${names.map((n,k)=>`<span class="${k===i?'on':k<i?'done':''}">${k<i?'✓ ':''}${n}</span>`).join('')}</div>`}
+function render(){save();const a=$('#app');
+ if(S.screen==='setup')return a.innerHTML=setupHTML();
+ if(S.screen==='hand')return a.innerHTML=handHTML();
+ if(S.phase==='C')return a.innerHTML=explainHTML();
+ if(S.phase==='D')return a.innerHTML=secureHTML();
+ a.innerHTML=gameHTML();}
+function setupHTML(){const b=(k,v,t)=>`<button data-set="${k}" data-v="${v}" aria-pressed="${S[k]==v}">${t}</button>`;
+ return `<div class="setup"><div><h1>Transport an der Biomembran</h1><p>Das Teamspiel für 2–4 Personen: Lest die Hinweiskarten, legt die Transportvorgänge an die Biomembran und beschriftet euer Modell, bevor das Fieber steigt und alle Proteine denaturieren.</p>
+ <div class="hero" aria-hidden="true"><img src="img/gradient.webp" style="left:2%;height:70%;bottom:15%"><img src="img/kanal.webp" style="left:16%"><img src="img/carrier.webp" style="left:33%;height:78%;bottom:10%"><img src="img/nak.webp" style="left:62%"><img src="img/symport.webp" style="left:76%;height:78%;bottom:10%"></div>
+ <div class="opt"><label>Wie viele spielen mit?</label><div>${b('P',2,'2')}${b('P',3,'3')}${b('P',4,'4')}</div></div>
+ <div class="opt"><label>Hinweiskarten</label><div>${b('level','std','Standard')}${b('level','easy','Leichter (ausführlicher, 4 Legezüge)')}</div></div>
+ <div class="opt"><label>Wie spielt ihr?</label><div>${b('mode','one','Alle an einem iPad')}${b('mode','multi','Mit mehreren iPads')}</div></div>
+ ${S.mode==='multi'?`<div class="opt"><label>Dieses iPad ist …</label><div>${b('role','board','das Spielbrett')}${Array.from({length:S.P},(_,i)=>b('role','p'+(i+1),'Karten Spieler/in '+(i+1))).join('')}</div><p class="empty">Ein iPad liegt als Spielbrett in der Mitte. Auf den anderen iPads öffnet jede Person diese Seite und wählt ihre Kartenhand – mit derselben Spielerzahl.</p></div>`:''}
+ <div class="row"><button class="pri" data-act="start">Spiel starten</button>${S.p.some(Boolean)||S.turn>1?'<button data-act="resume">Letztes Spiel fortsetzen</button>':''}</div></div>
+ <div class="rules"><h2>Spielregeln</h2><ul>
+ <li><b>Ziel:</b> Vervollständigt gemeinsam die Transportvorgänge an der Biomembran und beschriftet sie, bevor die Temperatur 42 °C erreicht.</li>
+ <li><b>Reihum statt Würfeln:</b> Wer dran ist, deckt zuerst die nächste Hinweiskarte auf und liest sie laut vor. Danach darf sie/er bis zu ${S.level==='easy'?4:3} Teile legen, verschieben oder zurücklegen. Die anderen beraten mit.</li>
+ <li><b>Hitze:</b> Jeder beendete Zug kostet 0,2 °C. Wer prüfen lässt, beendet damit auch den Zug: Richtige Teile werden festgeklebt, falsche gehen zurück in den Vorrat – je 0,2 °C extra.</li>
+ <li><b>Merken!</b> Gelesene Hinweise verschwinden. Nachlesen ist möglich, kostet aber 0,2 °C.</li>
+ <li>Moleküle gleicher Farbe und Form gehören zusammen – orientiert euch an den Molekülen, die auf den Proteinen schon abgebildet sind.</li>
+ <li><b>Danach:</b> Modell beschriften, sich gegenseitig erklären, ins Heft übertragen.</li></ul>
+ <details><summary>Für Lehrkräfte</summary><p>Digitale Umsetzung des analogen Spiels (Spielbrett, 13 Hinweiskarten, Moleküle, Tempodifferenzierung, Lösung). Der Würfel ist ersetzt durch feste Züge (Hinweis + Legezüge) und eine Hitze-Leiste, die pro Zug, pro Fehler und pro Nachlesen steigt (25 Felder, 37–42 °C; die 42 °C sind eine Spielvereinfachung). Die Beschriftung aus der Tempodifferenzierung ist als Phase „Verstehen“ fest eingebaut. Das Spiel speichert nur lokal auf dem Gerät, ohne Namen.</p></details></div></div>`}
+function statusHTML(){const used=S.moves,mm=maxMoves();return `<div class="status"><div class="who">Zug ${S.turn} · dran: <b>Spieler/in ${S.active}</b>${S.phase==='A'?`<span class="moves" title="Legezüge">${Array.from({length:mm},(_,i)=>`<i class="${i<used?'used':''}"></i>`).join('')}</span>`:''}</div>
+ <div class="therm"><span class="deg">${deg(S.heat)}</span><div class="track" aria-label="Temperatur">${Array.from({length:MAXHEAT},(_,i)=>`<i class="${i<S.heat?'hot':''}"></i>`).join('')}</div>${flame()}</div></div>`}
+function bannerHTML(){if(S.phase!=='A'||!S.pending||S.read>=13)return '';const n=S.read+1;
+ return S.mode==='multi'?`<div class="banner"><p><b>Hinweiskarte ${n}</b> liegt bei <b>Spieler/in ${owner(n)}</b>: auf dem eigenen iPad aufdecken und laut vorlesen.</p><button class="pri" data-act="readdone">Wurde vorgelesen ✓</button></div>`
+ :`<div class="banner"><p><b>Spieler/in ${S.active}</b>: Deckt Hinweiskarte ${n} auf und lest sie laut vor. Erst dann darf gelegt werden.</p><button class="pri" data-act="reveal">Hinweiskarte ${n} aufdecken</button></div>`}
+function labelRow(row,ro){const r=ROWS[row];let h=`<div class="grid lrow"><div class="cap">${r.cap}</div>`;for(let i=1;i<8;i++){const key=row+i;if(!r.cols.includes(i)){h+='<div></div>';continue}
+ const id=S.lab[key];if(ro){const t=solvedLabel(row,i);h+=`<div><span class="lslot filled lk">${t}</span></div>`;continue}
+ const tgt=S.sel&&S.sel.kind==='lab'&&LBY[S.sel.id].row===row&&!S.labl[key];
+ h+=`<div><button class="lslot ${id?'filled':''} ${S.labl[key]?'lk':''} ${tgt?'target':''} ${S.sel&&S.sel.slot===key?'sel':''}" data-lslot="${key}">${id?LBY[id].t:''}</button></div>`}
+ return h+'</div>'}
+function solvedLabel(row,i){const k=S.p[i];if(row==='name')return NAMES[k];if(row==='port')return PORT[k];return VG[k]}
+function boardHTML(ro){let h=`<div class="board grid"><span class="lbl" style="left:8px;top:4px">Außenmedium</span><span class="lbl" style="left:8px;bottom:4px">Cytoplasma</span>`;
+ for(let i=0;i<8;i++){const k=S.p[i],lk=S.pl[i];h+=`<div class="col">`;
+  if(ro||(lk&&colDone(i))){if(k)h+=protHTML(k);(LAY[k]||[]).forEach(([t,x,y])=>{h+=tokHTML(t,'m'+(t==='glc'?' glc':'')+(t==='atp'?' atp':''),'','span',`left:${x}%;top:${y}%;`)});
+   if(!ro)h+='<span class="lockmark">✓</span>';h+='</div>';continue}
+  const tgtP=S.sel&&S.sel.kind==='prot'&&!lk;
+  h+=`<button class="pslot ${k?'has':''} ${tgtP?'target':''} ${S.sel&&S.sel.kind==='prot'&&S.sel.slot===i?'sel':''}" data-pslot="${i}" aria-label="Platz ${i+1}">${k?protHTML(k):'?'}</button>`;
+  if(lk)h+='<span class="lockmark">✓</span>';
+  if(i>0){const tgtT=S.sel&&S.sel.kind==='tok'&&S.t[i].length<3;h+=`<div class="tfield ${tgtT?'target':''}" data-tfield="${i}">${S.t[i].map(o=>o.lk?tokHTML(o.id,'lk'):tokHTML(o.id,S.sel&&S.sel.id===o.id?'sel':'',`data-ptok="${o.id}" data-col="${i}"`,'button')).join('')}</div>`}
+  h+='</div>'}
+ return h+'</div>'}
+function colDone(i){const k=S.p[i];if(!k||!S.pl[i])return false;const e=[...EXP[k]].sort().join(),have=S.t[i].filter(o=>o.lk).map(o=>ty(o.id)).sort().join();return e===have&&S.t[i].every(o=>o.lk)}
+function poolHTML(){if(S.phase==='B'){const used=placedLabels();const grp=r=>LABELS.filter(l=>l.row===r&&!used.has(l.id)).map(l=>`<button class="chip ${S.sel&&S.sel.id===l.id?'sel':''}" data-lab="${l.id}">${l.t}</button>`).join('')||'<span class="empty">alles gelegt</span>';
+  return `<div class="pool">${S.sel&&S.sel.slot?'<button data-act="back" style="float:right">Zurück in den Vorrat</button>':''}<h3>Beschriftungen</h3><p class="empty" style="margin:0 0 6px">Antippen, dann das passende Feld über oder unter dem Modell antippen.</p><h3>Name</h3><div class="pieces">${grp('name')}</div><h3>Transportart</h3><div class="pieces">${grp('port')}</div><h3>Transportvorgang</h3><div class="pieces">${grp('vg')}</div></div>`}
+ const onB=new Set(S.p.filter(Boolean)),pt=placedTokens();
+ const prot=PORDER.filter(k=>!onB.has(k)).map(k=>`<button class="piece ${S.sel&&S.sel.id===k&&S.sel.slot==null?'sel':''}" data-prot="${k}">${k==='pfeil'?'<svg viewBox="0 0 20 80" width="16" height="64"><path d="M10 2V64" stroke="#111" stroke-width="6"/><path d="M2 60L10 78L18 60Z" fill="#111"/></svg>':`<img src="${IMG[k]}" alt="">`}<span>${PROT[k]}</span></button>`).join('')||'<span class="empty">alle Proteine liegen</span>';
+ const toks=TOKS.filter(id=>!pt.has(id));const seen=new Set();
+ const tk=toks.filter(id=>{const k=ty(id);if(seen.has(k))return false;seen.add(k);return true}).map(id=>{const n=toks.filter(x=>ty(x)===ty(id)).length;return `<span style="display:inline-flex;align-items:center;gap:6px">${tokHTML(id,S.sel&&S.sel.id===id&&S.sel.col==null?'sel':'',`data-tok="${id}"`,'button')}${n>1?`<span class="cnt">×${n}</span>`:''}</span>`}).join('')||'<span class="empty">alle Teilchen liegen</span>';
+ return `<div class="pool">${S.sel&&S.sel.slot!=null||S.sel&&S.sel.col!=null?'<button data-act="back" style="float:right">Zurück in den Vorrat</button>':''}<h3>Legekärtchen</h3><div class="pieces">${prot}</div><h3>Moleküle und Ionen</h3><div class="pieces" style="gap:12px">${tk}</div></div>`}
+function actHTML(){const blocked=S.phase==='A'&&S.pending&&S.read<13;
+ return `<div class="act">${S.phase==='B'?'<p class="hintline">Beschriftet gemeinsam. Prüfen beendet den Zug; jede falsche Beschriftung kostet 0,2 °C.</p>':`<p class="hintline">${blocked?'Zuerst die Hinweiskarte vorlesen.':`Noch ${maxMoves()-S.moves} Legezüge in diesem Zug.`}</p>`}
+ <button class="fire" data-act="check" ${blocked?'disabled':''}>Prüfen &amp; Zug beenden</button><button data-act="end" ${blocked?'disabled':''}>Zug beenden ohne Prüfen</button>
+ <button data-act="hints">Gelesene Hinweise (${Math.min(S.read,13)})</button><button data-act="glossar">Fachbegriffe &amp; Formulierungshilfen</button><button data-act="menu">Menü</button></div>`}
+function gameHTML(){return `<div class="top"><h2 style="margin:0">Transport an der Biomembran</h2>${stepsHTML()}</div>${statusHTML()}${bannerHTML()}
+ ${S.phase==='B'?'<div class="banner"><p><b>Verstehen:</b> Die Membran ist vollständig! Gebt jedem Protein seinen Namen, seine Transportart und ordnet den Transportvorgang zu.</p></div>':''}
+ <div class="scrollx"><div class="boardwrap">${S.phase==='B'?labelRow('name'):''}${boardHTML(false)}${S.phase==='B'?labelRow('port')+labelRow('vg'):''}</div></div>
+ <div class="tray">${poolHTML()}${actHTML()}</div>`}
+function handHTML(){const k=+S.role.slice(1);const mine=Array.from({length:13},(_,i)=>i+1).filter(n=>owner(n)===k);const T=S.level==='easy'?HE:H;
+ return `<div class="top"><h2 style="margin:0">Hinweiskarten · Spieler/in ${k}</h2><div class="tools"><button data-act="glossar">Fachbegriffe</button><button data-act="menu">Menü</button></div></div>
+ <p>Deckt eine Karte nur auf, wenn das Spielbrett eure Nummer anzeigt, und lest sie laut vor. Danach wieder umdrehen. Nochmal nachlesen? Am Spielbrett „Nachlesen“ antippen – das kostet 0,2 °C.</p>
+ <div class="hand">${mine.map(n=>S.seen[n]==='open'?`<div class="hc"><div class="hcard" style="border:0;padding:0;background:none"><div class="n">Hinweiskarte ${n}</div>${T[n]}</div><button data-hflip="${n}">Umdrehen</button></div>`:`<div class="hc back"><div class="n" style="font-family:var(--hand);font-size:28px">Hinweiskarte ${n}</div><button class="pri" data-hflip="${n}">${S.seen[n]?'Nochmal aufdecken':'Aufdecken'}</button></div>`).join('')}</div>`}
+function explainHTML(){const as=TOPICS.map((t,j)=>({...t,p:(j%S.P)+1}));
+ return `<div class="top"><h2 style="margin:0">Erklärrunde</h2>${stepsHTML()}</div>
+ <p><b>Jede/r von euch soll das Modell erklären können.</b> Erklärt reihum euren Transportvorgang am Modell. Die anderen hören zu und haken ab, welche Begriffe gefallen sind. Erst danach dürft ihr den Lösungsvorschlag aufdecken.</p>
+ <div class="cards">${as.map((t,j)=>`<div class="ecard"><div class="p">Spieler/in ${t.p}</div><h3>${t.t}</h3><p style="margin:4px 0"><b>Erkläre</b> am Modell, wie dieser Transport abläuft. Nutze dabei:</p><ul>${t.w.map(w=>`<li>${w}</li>`).join('')}</ul><details><summary>Lösungsvorschlag</summary><p>${t.a}</p></details></div>`).join('')}</div>
+ <div class="row"><button data-act="toB">Zurück zum Modell</button><button class="pri" data-act="toD">Alle haben erklärt – zur Sicherung</button></div>`}
+function secureHTML(){return `<div class="top"><h2 style="margin:0">Transportmechanismen durch die Biomembran</h2>${stepsHTML()}</div>
+ <div class="scrollx"><div class="boardwrap">${labelRow('name',true)}${boardHTML(true)}${labelRow('port',true)}${labelRow('vg',true)}</div></div>
+ <div class="box"><h3>Sichert euer Ergebnis</h3><ol>
+ <li>Macht einen <b>Screenshot</b> vom fertigen Modell (obere Taste + Lauter-Taste; bei iPads mit Home-Taste: obere Taste + Home-Taste) und fügt ihn in GoodNotes ein.</li>
+ <li><b>Übertragt</b> das Modell auf das Arbeitsblatt „Transportmechanismen durch die Biomembran“ bzw. in euer Heft: Membran, Proteine, Moleküle und alle Beschriftungen.</li>
+ <li><b>Erklärt</b> in der Tabelle unter dem Modell für den passiven und den aktiven Transport, wie die Stoffe durch die Membran gelangen. Nutzt die Formulierungshilfen.</li></ol>
+ <button data-act="glossar">Fachbegriffe &amp; Formulierungshilfen</button></div>
+ <div class="box sprint"><h3>Schon fertig?</h3><ul><li><b>Vergleiche</b> Kanalprotein und Carrier im Hinblick auf ihre Struktur und Funktion (Basiskonzept Struktur und Funktion).</li><li><b>Begründe</b>, warum der Natrium-Glucose-Carrier ohne die Natrium-Kalium-Pumpe nach einiger Zeit keine Glucose mehr in die Zelle transportieren würde.</li></ul></div>
+ <div class="row"><button data-act="toC">Zurück zur Erklärrunde</button><button data-act="newgame">Neues Spiel</button></div>`}
+function glossarHTML(){const g=[['Molekül','aus zwei oder mehr Atomen (chemische Elemente) aufgebaut'],['Ion','Atome oder Atomgruppen, die ein- oder mehrfach positiv (Kation) oder negativ (Anion) geladen sind'],['Cytoplasma','Grundsubstanz aller Zellen, die von der Biomembran nach außen hin abgegrenzt wird'],['ATP','Adenosintriphosphat – Energiespeicher der Zelle'],['lipidlöslich','gut in Lipiden (z. B. Fette und Öle) löslich'],['lipidunlöslich','nicht in Lipiden löslich'],['polar','unterschiedliche Ladungsverteilung innerhalb eines Moleküls (z. B. Wasser als Dipol)'],['Signalmolekül','kann ein Signal übertragen, meist dockt es von außen an die Zellmembran, z. B. an Proteine an']];
+ return `<h2>Fachbegriffe</h2><table><tbody>${g.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</tbody></table><p class="empty">Quelle: spektrum.de, Lexikon der Biologie kompakt</p>
+ <h2 style="margin-top:14px">Formulierungshilfen</h2><p><b>Transport durch Proteine</b></p><ul><li>Das Molekül wird durch … durch die Membran transportiert.</li><li>Das Molekül wird mithilfe eines … durch die Membran befördert.</li><li>Über … gelangen Moleküle durch die Membran.</li><li>Das Molekül passiert durch … die Membran.</li></ul>
+ <p><b>Transportrichtung</b></p><ul><li>Moleküle werden <b>entlang</b> des Konzentrationsgefälles transportiert (von der höher- zur niedriger konzentrierten Lösung).</li><li>Moleküle werden <b>gegen</b> das Konzentrationsgefälle transportiert (von der niedriger- zur höher konzentrierten Lösung) → Energie wird benötigt.</li></ul>`}
+function modal(html,buttons){$('#layer').innerHTML=`<div class="modal" data-close="1"><div class="mcard" role="dialog" aria-modal="true">${html}<div class="row">${buttons||'<button class="pri" data-act="close">Schließen</button>'}</div></div></div>`}
+function closeModal(){$('#layer').innerHTML=''}
+function toast(t){clearTimeout(toastT);let el=$('.toast');if(!el){el=document.createElement('div');el.className='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=t;toastT=setTimeout(()=>el.remove(),3800)}
+function canLay(){if(S.phase==='B')return true;if(S.pending&&S.read<13){toast('Zuerst die Hinweiskarte vorlesen.');return false}if(S.moves>=maxMoves()){toast('Keine Legezüge mehr – beendet den Zug.');return false}return true}
+function used(){if(S.phase==='A')S.moves++}
+function heat(n){S.heat=Math.min(MAXHEAT,S.heat+n);if(S.heat>=MAXHEAT){S.phase='lost';S.sel=null;render();modal(`<h2>${flame()} 42 °C – die Proteine denaturieren!</h2><p>Die Hitze hat die Transportproteine zerstört. Das war knapp – versucht es noch einmal, merkt euch die Hinweise gut und prüft nicht auf gut Glück.</p>`,'<button class="pri" data-act="retry">Nochmal spielen</button><button data-act="solution">Lösung ansehen und sichern</button>');return true}return false}
+function endTurn(){S.sel=null;S.turn++;S.active=S.active%S.P+1;S.moves=0;if(heat(1))return;S.pending=S.phase==='A'&&S.read<13;render()}
+function check(){let ok=0,bad=0;
+ if(S.phase==='A'){for(let i=0;i<8;i++){const k=S.p[i];if(k&&!S.pl[i]){if(SLOTOK[i].includes(k)){S.pl[i]=true;ok++}else{S.p[i]=null;bad++}}
+  if(S.pl[i]){const need=[...EXP[S.p[i]]];S.t[i].filter(o=>o.lk).forEach(o=>need.splice(need.indexOf(ty(o.id)),1));S.t[i]=S.t[i].filter(o=>{if(o.lk)return true;const j=need.indexOf(ty(o.id));if(j>=0){need.splice(j,1);o.lk=true;ok++;return true}bad++;return false})}}
+  if(i0()===8){S.phase='B';S.sel=null;S.moves=0;S.pending=false;render();modal('<h2>Die Membran ist vollständig!</h2><p>Stark gelegt. Jetzt kommt <b>Verstehen</b>: Gebt jedem Protein seinen Namen, die Transportart (Uniport, Symport, Antiport) und ordnet den Transportvorgang zu. Die Hitze läuft weiter.</p>');return}}
+ else{for(const key in S.lab){if(S.labl[key])continue;const id=S.lab[key],row=key.replace(/\d$/,''),i=+key.slice(-1);if(LBY[id].t===solvedLabel(row,i)){S.labl[key]=true;ok++}else{delete S.lab[key];bad++}}
+  const total=ROWS.name.cols.length+ROWS.port.cols.length+ROWS.vg.cols.length;if(Object.keys(S.labl).length===total){S.phase='C';S.sel=null;render();modal('<h2>Alles richtig beschriftet!</h2><p>Ihr habt die Membran gerettet bei <b>'+deg(S.heat)+'</b>. Jetzt die Erklärrunde: Jede/r erklärt einen Transportvorgang.</p>');return}}
+ toast(bad?`${ok} richtig festgeklebt, ${bad} falsch zurück in den Vorrat (+${(bad*0.2).toFixed(1).replace('.',',')} °C)`:ok?`${ok} richtig – festgeklebt!`:'Nichts Neues zu prüfen.');
+ S.sel=null;if(bad&&heat(bad))return;endTurn()}
+function i0(){let n=0;for(let i=0;i<8;i++)if(colDone(i)||(i===0&&S.pl[0]))n++;return n}
+function solveAll(){S.p=['gradient','pfeil','kanal','ionen','carrier','hpumpe','nak','symport'];S.pl=Array(8).fill(true);S.t=S.p.map(k=>EXP[k].map((t,j)=>({id:t+'_'+j,lk:true})))}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-set],[data-act],[data-prot],[data-tok],[data-pslot],[data-tfield],[data-ptok],[data-lab],[data-lslot],[data-hflip],.modal');if(!el)return;const d=el.dataset;
+ if(el.classList.contains('modal')){if(e.target===el)closeModal();return}
+ if(d.set){S[d.set]=isNaN(d.v)?d.v:+d.v;if(d.set==='P'&&S.role!=='board'&&+S.role.slice(1)>S.P)S.role='board';if(d.set==='mode'&&d.v==='one')S.role='board';return render()}
+ if(d.hflip){const n=+d.hflip;S.seen[n]=S.seen[n]==='open'?'read':'open';return render()}
+ if(d.act)return act(d.act);
+ if(S.phase==='lost')return;
+ if(d.prot){if(!canLay())return;S.sel=S.sel&&S.sel.id===d.prot?null:{kind:'prot',id:d.prot};return render()}
+ if(d.tok){if(!canLay())return;S.sel=S.sel&&S.sel.id===d.tok?null:{kind:'tok',id:d.tok};return render()}
+ if(d.ptok){if(!canLay())return;S.sel=S.sel&&S.sel.id===d.ptok?null:{kind:'tok',id:d.ptok,col:+d.col};e.stopPropagation();return render()}
+ if(d.pslot!=null){const i=+d.pslot;if(S.pl[i])return;
+  if(S.sel&&S.sel.kind==='prot'){if(!canLay())return;if(S.sel.slot===i){S.sel=null;return render()}const cur=S.p[i];if(S.sel.slot!=null){S.p[S.sel.slot]=cur}else if(cur){/* zurück in Vorrat */}S.p[i]=S.sel.id;S.sel=null;used();return render()}
+  if(S.p[i]){if(!canLay())return;S.sel={kind:'prot',id:S.p[i],slot:i};return render()}return}
+ if(d.tfield!=null){const i=+d.tfield;if(!(S.sel&&S.sel.kind==='tok'))return;if(S.sel.col===i){S.sel=null;return render()}if(S.t[i].length>=3){toast('Hier ist kein Platz mehr.');return}if(!canLay())return;if(S.sel.col!=null)S.t[S.sel.col]=S.t[S.sel.col].filter(o=>o.id!==S.sel.id);S.t[i].push({id:S.sel.id,lk:false});S.sel=null;used();return render()}
+ if(d.lab){S.sel=S.sel&&S.sel.id===d.lab?null:{kind:'lab',id:d.lab};return render()}
+ if(d.lslot){const key=d.lslot,row=key.replace(/\d$/,'');if(S.labl[key])return;
+  if(S.sel&&S.sel.kind==='lab'){if(LBY[S.sel.id].row!==row){el.classList.add('shake');toast('Diese Beschriftung gehört in eine andere Reihe.');return}const cur=S.lab[key];if(S.sel.slot){if(cur)S.lab[S.sel.slot]=cur;else delete S.lab[S.sel.slot]}S.lab[key]=S.sel.id;S.sel=null;return render()}
+  if(S.lab[key]){S.sel={kind:'lab',id:S.lab[key],slot:key};return render()}}
+});
+function act(a){const T=S.level==='easy'?HE:H;
+ if(a==='close')return closeModal();
+ if(a==='start'){const keep={P:S.P,level:S.level,mode:S.mode,role:S.role};S={...fresh(),...keep,screen:S.mode==='multi'&&S.role!=='board'?'hand':'game'};return render()}
+ if(a==='resume'){S.screen=S.mode==='multi'&&S.role!=='board'?'hand':'game';return render()}
+ if(a==='menu')return modal('<h2>Menü</h2><p>Das Spiel wird auf diesem Gerät gespeichert und kann fortgesetzt werden.</p>','<button data-act="close">Weiterspielen</button><button data-act="rules">Spielregeln</button><button class="fire" data-act="newgame">Neues Spiel</button>');
+ if(a==='rules'){S.screen='setup';closeModal();return render()}
+ if(a==='newgame'){closeModal();S={...fresh(),P:S.P,level:S.level,mode:S.mode,role:S.role};return render()}
+ if(a==='retry'){closeModal();return act('start')}
+ if(a==='solution'){closeModal();solveAll();S.phase='D';S.sel=null;return render()}
+ if(a==='glossar')return modal(glossarHTML());
+ if(a==='reveal'){const n=S.read+1;return modal(`<div class="hcard"><div class="n">Hinweiskarte ${n}</div><p>${T[n]}</p></div><p class="empty">Laut vorlesen! Nach dem Schließen ist die Karte weg – merkt sie euch gut.</p>`,'<button class="pri" data-act="readdone">Vorgelesen ✓</button>')}
+ if(a==='readdone'){closeModal();S.read++;S.pending=false;return render()}
+ if(a==='hints'){const n=Math.min(S.read,13);if(!n)return modal('<h2>Gelesene Hinweise</h2><p>Noch keine Hinweiskarte aufgedeckt.</p>');
+  return modal(`<h2>Gelesene Hinweise</h2><p>Nachlesen kostet jeweils <b>0,2 °C</b>.${S.mode==='multi'?' Die Karte liegt auf dem iPad der Person, die sie vorgelesen hat.':''}</p><div class="row">${Array.from({length:n},(_,i)=>`<button data-act="peek${i+1}">Hinweis ${i+1} (Spieler/in ${S.mode==='multi'?owner(i+1):'–'})</button>`).join('')}</div>`)}
+ if(a.startsWith('peek')){const n=+a.slice(4);closeModal();if(heat(1))return render();render();return S.mode==='multi'?toast(`Hinweis ${n}: Spieler/in ${owner(n)} deckt die Karte nochmal auf (+0,2 °C).`):modal(`<div class="hcard"><div class="n">Hinweiskarte ${n}</div><p>${T[n]}</p></div>`)}
+ if(a==='back'){if(!S.sel)return;if(S.sel.kind==='lab'&&S.sel.slot)delete S.lab[S.sel.slot];if(S.sel.kind==='prot'&&S.sel.slot!=null){S.p[S.sel.slot]=null;used()}if(S.sel.kind==='tok'&&S.sel.col!=null){S.t[S.sel.col]=S.t[S.sel.col].filter(o=>o.id!==S.sel.id);used()}S.sel=null;return render()}
+ if(a==='check')return check();
+ if(a==='end')return endTurn();
+ if(a==='toB'){S.phase='B';return render()}
+ if(a==='toC'){S.phase='C';return render()}
+ if(a==='toD'){S.phase='D';return render()}
+}
+render();
+}
+</script>
+</body>
+</html>
