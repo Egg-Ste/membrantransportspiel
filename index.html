@@ -109,9 +109,12 @@ button:disabled{opacity:.45;cursor:default}
 .banner p{margin:0;font-size:17px}
 .scrollx{overflow-x:auto;padding-bottom:4px}
 .boardwrap{min-width:940px}
-.grid{display:grid;grid-template-columns:.8fr .8fr repeat(6,1.5fr);gap:0}
+.grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0}
+.rcap{font-size:13px;color:var(--mut);margin:6px 0 0}
+.order{margin-top:8px;padding:8px 12px;border-radius:12px;background:var(--pink);font-size:15px;line-height:1.45}
+.order b{white-space:nowrap}
+.ret{position:absolute;right:4px;top:23%;z-index:5;width:34px;height:34px;min-height:0;padding:0;border-radius:50%;font-size:18px;line-height:1;background:#fff;color:#24323a;border:2px solid #24323a}
 .lrow>div{min-height:48px;display:flex;align-items:center;justify-content:center;padding:3px}
-.lrow .cap{grid-column:1;font-size:13px;color:var(--mut);justify-content:flex-start;line-height:1.15}
 .lslot{width:100%;min-height:42px;border:2px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;line-height:1.15;padding:3px 5px;background:transparent}
 .lslot.filled{border-style:solid;border-color:var(--teal);background:var(--teal2);font-weight:700}
 .lslot.lk{border-color:var(--ok);background:light-dark(#e5f4ea,#17301f)}
@@ -189,7 +192,6 @@ const PORDER=['kanal','hpumpe','gradient','symport','pfeil','carrier','nak','ion
 const TOK={o2:{c:'#0b6fc0',t:'O₂'},gruen:{c:'#6aaa3f',t:''},rot:{c:'#c00000',t:''},gelb:{c:'#ffc000',t:''},h:{c:'#ef7d31',t:'H⁺'},k:{c:'#fdd2a3',t:'K⁺',ink:'#3a2a1a'},na:{c:'#5a3714',t:'Na⁺'},glc:{c:'#22406a',t:'Glucose'},atp:{c:'',t:''}};
 const TOKS=['o2','gruen','rot','gelb','h','k','na_1','na_2','glc','atp_1','atp_2'];
 const EXP={gradient:[],pfeil:['o2'],kanal:['gruen'],ionen:['rot'],carrier:['gelb'],hpumpe:['h','atp'],nak:['na','k','atp'],symport:['na','glc']};
-const SLOTOK=[['gradient'],['pfeil'],['kanal','ionen','carrier'],['kanal','ionen','carrier'],['kanal','ionen','carrier'],['hpumpe','nak'],['hpumpe','nak'],['symport']];
 const NAMES={kanal:'Kanalprotein',ionen:'Ionenkanal',carrier:'Carrier',hpumpe:'Wasserstoff-Ionen-Pumpe',nak:'Natrium-Kalium-Pumpe',symport:'Natrium-Glucose-Carrier'};
 const PORT={kanal:'Uniport',ionen:'Uniport',carrier:'Uniport',hpumpe:'Uniport',nak:'Antiport',symport:'Symport'};
 const VG={pfeil:'einfache Diffusion',kanal:'erleichterte Diffusion',ionen:'erleichterte Diffusion',carrier:'erleichterte Diffusion',hpumpe:'primär aktiver Transport',nak:'primär aktiver Transport',symport:'sekundär aktiver Transport'};
@@ -197,7 +199,8 @@ const LABELS=[...Object.keys(NAMES).map(k=>({id:'n_'+k,row:'name',t:NAMES[k]})),
  ...['U1','U2','U3','U4'].map(id=>({id:'p_'+id,row:'port',t:'Uniport'})),{id:'p_A',row:'port',t:'Antiport'},{id:'p_S',row:'port',t:'Symport'},
  {id:'v_E',row:'vg',t:'einfache Diffusion'},...[1,2,3].map(i=>({id:'v_L'+i,row:'vg',t:'erleichterte Diffusion'})),...[1,2].map(i=>({id:'v_P'+i,row:'vg',t:'primär aktiver Transport'})),{id:'v_S',row:'vg',t:'sekundär aktiver Transport'}];
 const LBY=Object.fromEntries(LABELS.map(l=>[l.id,l]));
-const ROWS={name:{cap:'Name',cols:[2,3,4,5,6,7]},port:{cap:'Transportart',cols:[2,3,4,5,6,7]},vg:{cap:'Transport­vorgang',cols:[1,2,3,4,5,6,7]}};
+const ROWS={name:{cap:'Name'},port:{cap:'Transportart'},vg:{cap:'Transportvorgang'}};
+const lcols=row=>[0,1,2,3,4,5,6,7].filter(i=>{const k=S.p[i];return k&&k!=='gradient'&&(row==='vg'||k!=='pfeil')});
 const MAXHEAT=25;
 // Hinweiskarten – Texte aus dem Originalspiel (Rechtschreibung minimal angepasst)
 const H={1:'Der Konzentrationsgradient gibt das Konzentrationsgefälle an. Am besten legt ihr ihn direkt zu Beginn, also zwischen Außenmedium und Cytoplasma, auf die Membran. Somit ist die Konzentration der Stoffe im Außenmedium höher als im Cytoplasma.',
@@ -260,8 +263,9 @@ function setupHTML(){const b=(k,v,t)=>`<button data-set="${k}" data-v="${v}" ari
  <div class="row"><button class="pri" data-act="start">Spiel starten</button>${S.p.some(Boolean)||S.turn>1?'<button data-act="resume">Letztes Spiel fortsetzen</button>':''}</div></div>
  <div class="rules"><h2>Spielregeln</h2><ul>
  <li><b>Ziel:</b> Vervollständigt gemeinsam die Transportvorgänge an der Biomembran und beschriftet sie, bevor die Temperatur 42 °C erreicht.</li>
- <li><b>Reihum statt Würfeln:</b> Wer dran ist, deckt zuerst die nächste Hinweiskarte auf und liest sie laut vor. Danach darf sie/er bis zu ${S.level==='easy'?4:3} Teile legen, verschieben oder zurücklegen. Die anderen beraten mit.</li>
- <li><b>Hitze:</b> Jeder beendete Zug kostet 0,2 °C. Wer prüfen lässt, beendet damit auch den Zug: Richtige Teile werden festgeklebt, falsche gehen zurück in den Vorrat – je 0,2 °C extra.</li>
+ <li><b>Reihum statt Würfeln:</b> Wer dran ist, deckt zuerst die nächste Hinweiskarte auf und liest sie laut vor. Danach darf sie/er bis zu ${S.level==='easy'?4:3} neue Teile aus dem Vorrat legen. Die anderen beraten mit.</li>
+ <li><b>Fehler korrigieren:</b> Gelegte Proteine und Teilchen dürft ihr jederzeit tauschen, verschieben oder mit ↩ zurücklegen. Das kostet keinen Legezug.</li>
+ <li><b>Hitze:</b> Jeder beendete Zug kostet 0,2 °C. Wer prüfen lässt, beendet damit auch den Zug. Ein Protein mit allen richtigen Teilchen wird festgeklebt, falsche Teilchen gehen zurück in den Vorrat (je 0,2 °C extra). Die Reihenfolge an der Membran ist frei, unter dem Brett steht ein Tipp.</li>
  <li><b>Merken!</b> Gelesene Hinweise verschwinden. Nachlesen ist möglich, kostet aber 0,2 °C.</li>
  <li>Moleküle gleicher Farbe und Form gehören zusammen – orientiert euch an den Molekülen, die auf den Proteinen schon abgebildet sind.</li>
  <li><b>Danach:</b> Modell beschriften, sich gegenseitig erklären, ins Heft übertragen.</li></ul>
@@ -271,7 +275,7 @@ function statusHTML(){const used=S.moves,mm=maxMoves();return `<div class="statu
 function bannerHTML(){if(S.phase!=='A'||!S.pending||S.read>=13)return '';const n=S.read+1;
  return S.mode==='multi'?`<div class="banner"><p><b>Hinweiskarte ${n}</b> liegt bei <b>Spieler/in ${owner(n)}</b>: auf dem eigenen iPad aufdecken und laut vorlesen.</p><button class="pri" data-act="readdone">Wurde vorgelesen ✓</button></div>`
  :`<div class="banner"><p><b>Spieler/in ${S.active}</b>: Deckt Hinweiskarte ${n} auf und lest sie laut vor. Erst dann darf gelegt werden.</p><button class="pri" data-act="reveal">Hinweiskarte ${n} aufdecken</button></div>`}
-function labelRow(row,ro){const r=ROWS[row];let h=`<div class="grid lrow"><div class="cap">${r.cap}</div>`;for(let i=1;i<8;i++){const key=row+i;if(!r.cols.includes(i)){h+='<div></div>';continue}
+function labelRow(row,ro){const r=ROWS[row];const cols=lcols(row);let h=`<div class="rcap">${r.cap}</div><div class="grid lrow">`;for(let i=0;i<8;i++){const key=row+i;if(!cols.includes(i)){h+='<div></div>';continue}
  const id=S.lab[key];if(ro){const t=solvedLabel(row,i);h+=`<div><span class="lslot filled lk">${t}</span></div>`;continue}
  const tgt=S.sel&&S.sel.kind==='lab'&&LBY[S.sel.id].row===row&&!S.labl[key];
  h+=`<div><button class="lslot ${id?'filled':''} ${S.labl[key]?'lk':''} ${tgt?'target':''} ${S.sel&&S.sel.slot===key?'sel':''}" data-lslot="${key}">${id?LBY[id].t:''}</button></div>`}
@@ -279,15 +283,15 @@ function labelRow(row,ro){const r=ROWS[row];let h=`<div class="grid lrow"><div c
 function solvedLabel(row,i){const k=S.p[i];if(row==='name')return NAMES[k];if(row==='port')return PORT[k];return VG[k]}
 function boardHTML(ro){let h=`<div class="board grid"><span class="lbl" style="left:8px;top:4px">Außenmedium</span><span class="lbl" style="left:8px;bottom:4px">Cytoplasma</span>`;
  for(let i=0;i<8;i++){const k=S.p[i],lk=S.pl[i];h+=`<div class="col">`;
-  if(ro||(lk&&colDone(i))){if(k)h+=protHTML(k);(LAY[k]||[]).forEach(([t,x,y])=>{h+=tokHTML(t,'m'+(t==='glc'?' glc':'')+(t==='atp'?' atp':''),'','span',`left:${x}%;top:${y}%;`)});
+  if(ro||lk){if(k)h+=protHTML(k);(LAY[k]||[]).forEach(([t,x,y])=>{h+=tokHTML(t,'m'+(t==='glc'?' glc':'')+(t==='atp'?' atp':''),'','span',`left:${x}%;top:${y}%;`)});
    if(!ro)h+='<span class="lockmark">✓</span>';h+='</div>';continue}
   const tgtP=S.sel&&S.sel.kind==='prot'&&!lk;
   h+=`<button class="pslot ${k?'has':''} ${tgtP?'target':''} ${S.sel&&S.sel.kind==='prot'&&S.sel.slot===i?'sel':''}" data-pslot="${i}" aria-label="Platz ${i+1}">${k?protHTML(k):'?'}</button>`;
-  if(lk)h+='<span class="lockmark">✓</span>';
-  if(i>0){const tgtT=S.sel&&S.sel.kind==='tok'&&S.t[i].length<3;h+=`<div class="tfield ${tgtT?'target':''}" data-tfield="${i}">${S.t[i].map(o=>o.lk?tokHTML(o.id,'lk'):tokHTML(o.id,S.sel&&S.sel.id===o.id?'sel':'',`data-ptok="${o.id}" data-col="${i}"`,'button')).join('')}</div>`}
+  if(k)h+=`<button class="ret" data-ret="${i}" aria-label="Zurück in den Vorrat" title="Zurück in den Vorrat">↩</button>`;
+  {const tgtT=S.sel&&S.sel.kind==='tok'&&S.t[i].length<3;h+=`<div class="tfield ${tgtT?'target':''}" data-tfield="${i}">${S.t[i].map(o=>o.lk?tokHTML(o.id,'lk'):tokHTML(o.id,S.sel&&S.sel.id===o.id?'sel':'',`data-ptok="${o.id}" data-col="${i}"`,'button')).join('')}</div>`}
   h+='</div>'}
  return h+'</div>'}
-function colDone(i){const k=S.p[i];if(!k||!S.pl[i])return false;const e=[...EXP[k]].sort().join(),have=S.t[i].filter(o=>o.lk).map(o=>ty(o.id)).sort().join();return e===have&&S.t[i].every(o=>o.lk)}
+function unlockT(i){S.t[i].forEach(o=>o.lk=false)}
 function poolHTML(){if(S.phase==='B'){const used=placedLabels();const grp=r=>LABELS.filter(l=>l.row===r&&!used.has(l.id)).map(l=>`<button class="chip ${S.sel&&S.sel.id===l.id?'sel':''}" data-lab="${l.id}">${l.t}</button>`).join('')||'<span class="empty">alles gelegt</span>';
   return `<div class="pool">${S.sel&&S.sel.slot?'<button data-act="back" style="float:right">Zurück in den Vorrat</button>':''}<h3>Beschriftungen</h3><p class="empty" style="margin:0 0 6px">Antippen, dann das passende Feld über oder unter dem Modell antippen.</p><h3>Name</h3><div class="pieces">${grp('name')}</div><h3>Transportart</h3><div class="pieces">${grp('port')}</div><h3>Transportvorgang</h3><div class="pieces">${grp('vg')}</div></div>`}
  const onB=new Set(S.p.filter(Boolean)),pt=placedTokens();
@@ -302,6 +306,7 @@ function actHTML(){const blocked=S.phase==='A'&&S.pending&&S.read<13;
 function gameHTML(){return `<div class="top"><h2 style="margin:0">Transport an der Biomembran</h2>${stepsHTML()}</div>${statusHTML()}${bannerHTML()}
  ${S.phase==='B'?'<div class="banner"><p><b>Verstehen:</b> Die Membran ist vollständig! Gebt jedem Protein seinen Namen, seine Transportart und ordnet den Transportvorgang zu.</p></div>':''}
  <div class="scrollx"><div class="boardwrap">${S.phase==='B'?labelRow('name'):''}${boardHTML(false)}${S.phase==='B'?labelRow('port')+labelRow('vg'):''}</div></div>
+ ${S.phase==='A'?`<div class="order"><b>Tipp zur Reihenfolge</b> (von links nach rechts): Konzentrationsgradient → einfache Diffusion → erleichterte Diffusion (3 Proteine) → primär aktiver Transport (2 Pumpen) → sekundär aktiver Transport, direkt neben der Pumpe, deren Na⁺-Gefälle er nutzt. Welches Protein wozu gehört, verraten die Hinweiskarten. Eine andere Reihenfolge ist kein Fehler.</div>`:''}
  <div class="tray">${poolHTML()}${actHTML()}</div>`}
 function handHTML(){const k=+S.role.slice(1);const mine=Array.from({length:13},(_,i)=>i+1).filter(n=>owner(n)===k);const T=S.level==='easy'?HE:H;
  return `<div class="top"><h2 style="margin:0">Hinweiskarten · Spieler/in ${k}</h2><div class="tools"><button data-act="glossar">Fachbegriffe</button><button data-act="menu">Menü</button></div></div>
@@ -328,21 +333,22 @@ function glossarHTML(){const g=[['Molekül','aus zwei oder mehr Atomen (chemisch
 function modal(html,buttons){$('#layer').innerHTML=`<div class="modal" data-close="1"><div class="mcard" role="dialog" aria-modal="true">${html}<div class="row">${buttons||'<button class="pri" data-act="close">Schließen</button>'}</div></div></div>`}
 function closeModal(){$('#layer').innerHTML=''}
 function toast(t){clearTimeout(toastT);let el=$('.toast');if(!el){el=document.createElement('div');el.className='toast';el.setAttribute('role','status');document.body.appendChild(el)}el.textContent=t;toastT=setTimeout(()=>el.remove(),3800)}
-function canLay(){if(S.phase==='B')return true;if(S.pending&&S.read<13){toast('Zuerst die Hinweiskarte vorlesen.');return false}if(S.moves>=maxMoves()){toast('Keine Legezüge mehr – beendet den Zug.');return false}return true}
+function canLay(free){if(S.phase==='B')return true;if(S.pending&&S.read<13){toast('Zuerst die Hinweiskarte vorlesen.');return false}if(!free&&S.moves>=maxMoves()){toast('Keine Legezüge mehr – beendet den Zug.');return false}return true}
 function used(){if(S.phase==='A')S.moves++}
 function heat(n){S.heat=Math.min(MAXHEAT,S.heat+n);if(S.heat>=MAXHEAT){S.phase='lost';S.sel=null;render();modal(`<h2>${flame()} 42 °C – die Proteine denaturieren!</h2><p>Die Hitze hat die Transportproteine zerstört. Das war knapp – versucht es noch einmal, merkt euch die Hinweise gut und prüft nicht auf gut Glück.</p>`,'<button class="pri" data-act="retry">Nochmal spielen</button><button data-act="solution">Lösung ansehen und sichern</button>');return true}return false}
 function endTurn(){S.sel=null;S.turn++;S.active=S.active%S.P+1;S.moves=0;if(heat(1))return;S.pending=S.phase==='A'&&S.read<13;render()}
-function check(){let ok=0,bad=0;
- if(S.phase==='A'){for(let i=0;i<8;i++){const k=S.p[i];if(k&&!S.pl[i]){if(SLOTOK[i].includes(k)){S.pl[i]=true;ok++}else{S.p[i]=null;bad++}}
-  if(S.pl[i]){const need=[...EXP[S.p[i]]];S.t[i].filter(o=>o.lk).forEach(o=>need.splice(need.indexOf(ty(o.id)),1));S.t[i]=S.t[i].filter(o=>{if(o.lk)return true;const j=need.indexOf(ty(o.id));if(j>=0){need.splice(j,1);o.lk=true;ok++;return true}bad++;return false})}}
+function check(){let ok=0,bad=0,done=0;
+ if(S.phase==='A'){for(let i=0;i<8;i++){const k=S.p[i];if(!k||S.pl[i])continue;
+  const need=[...EXP[k]];S.t[i].filter(o=>o.lk).forEach(o=>need.splice(need.indexOf(ty(o.id)),1));S.t[i]=S.t[i].filter(o=>{if(o.lk)return true;const j=need.indexOf(ty(o.id));if(j>=0){need.splice(j,1);o.lk=true;ok++;return true}bad++;return false});
+  if(!need.length){S.pl[i]=true;done++}}
   if(i0()===8){S.phase='B';S.sel=null;S.moves=0;S.pending=false;render();modal('<h2>Die Membran ist vollständig!</h2><p>Stark gelegt. Jetzt kommt <b>Verstehen</b>: Gebt jedem Protein seinen Namen, die Transportart (Uniport, Symport, Antiport) und ordnet den Transportvorgang zu. Die Hitze läuft weiter.</p>');return}}
  else{for(const key in S.lab){if(S.labl[key])continue;const id=S.lab[key],row=key.replace(/\d$/,''),i=+key.slice(-1);if(LBY[id].t===solvedLabel(row,i)){S.labl[key]=true;ok++}else{delete S.lab[key];bad++}}
-  const total=ROWS.name.cols.length+ROWS.port.cols.length+ROWS.vg.cols.length;if(Object.keys(S.labl).length===total){S.phase='C';S.sel=null;render();modal('<h2>Alles richtig beschriftet!</h2><p>Ihr habt die Membran gerettet bei <b>'+deg(S.heat)+'</b>. Jetzt die Erklärrunde: Jede/r erklärt einen Transportvorgang.</p>');return}}
- toast(bad?`${ok} richtig festgeklebt, ${bad} falsch zurück in den Vorrat (+${(bad*0.2).toFixed(1).replace('.',',')} °C)`:ok?`${ok} richtig – festgeklebt!`:'Nichts Neues zu prüfen.');
+  const total=lcols('name').length+lcols('port').length+lcols('vg').length;if(Object.keys(S.labl).length===total){S.phase='C';S.sel=null;render();modal('<h2>Alles richtig beschriftet!</h2><p>Ihr habt die Membran gerettet bei <b>'+deg(S.heat)+'</b>. Jetzt die Erklärrunde: Jede/r erklärt einen Transportvorgang.</p>');return}}
+ toast((done?`${done} Transportvorgang${done>1?'e':''} vollständig ✓ · `:'')+(bad?`${ok} Teilchen passen, ${bad} falsch zurück in den Vorrat (+${(bad*0.2).toFixed(1).replace('.',',')} °C)`:ok?`${ok} Teilchen passen.`:done?'':'Nichts Neues zu prüfen. Geprüft werden Proteine mit ihren Teilchen.'));
  S.sel=null;if(bad&&heat(bad))return;endTurn()}
-function i0(){let n=0;for(let i=0;i<8;i++)if(colDone(i)||(i===0&&S.pl[0]))n++;return n}
+function i0(){return S.pl.filter(Boolean).length}
 function solveAll(){S.p=['gradient','pfeil','kanal','ionen','carrier','hpumpe','nak','symport'];S.pl=Array(8).fill(true);S.t=S.p.map(k=>EXP[k].map((t,j)=>({id:t+'_'+j,lk:true})))}
-document.addEventListener('click',e=>{const el=e.target.closest('[data-set],[data-act],[data-prot],[data-tok],[data-pslot],[data-tfield],[data-ptok],[data-lab],[data-lslot],[data-hflip],.modal');if(!el)return;const d=el.dataset;
+document.addEventListener('click',e=>{const el=e.target.closest('[data-ret],[data-set],[data-act],[data-prot],[data-tok],[data-pslot],[data-tfield],[data-ptok],[data-lab],[data-lslot],[data-hflip],.modal');if(!el)return;const d=el.dataset;
  if(el.classList.contains('modal')){if(e.target===el)closeModal();return}
  if(d.set){S[d.set]=isNaN(d.v)?d.v:+d.v;if(d.set==='P'&&S.role!=='board'&&+S.role.slice(1)>S.P)S.role='board';if(d.set==='mode'&&d.v==='one')S.role='board';return render()}
  if(d.hflip){const n=+d.hflip;S.seen[n]=S.seen[n]==='open'?'read':'open';return render()}
@@ -350,11 +356,12 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-set],[dat
  if(S.phase==='lost')return;
  if(d.prot){if(!canLay())return;S.sel=S.sel&&S.sel.id===d.prot?null:{kind:'prot',id:d.prot};return render()}
  if(d.tok){if(!canLay())return;S.sel=S.sel&&S.sel.id===d.tok?null:{kind:'tok',id:d.tok};return render()}
- if(d.ptok){if(!canLay())return;S.sel=S.sel&&S.sel.id===d.ptok?null:{kind:'tok',id:d.ptok,col:+d.col};e.stopPropagation();return render()}
+ if(d.ptok){if(!canLay(true))return;S.sel=S.sel&&S.sel.id===d.ptok?null:{kind:'tok',id:d.ptok,col:+d.col};e.stopPropagation();return render()}
  if(d.pslot!=null){const i=+d.pslot;if(S.pl[i])return;
-  if(S.sel&&S.sel.kind==='prot'){if(!canLay())return;if(S.sel.slot===i){S.sel=null;return render()}const cur=S.p[i];if(S.sel.slot!=null){S.p[S.sel.slot]=cur}else if(cur){/* zurück in Vorrat */}S.p[i]=S.sel.id;S.sel=null;used();return render()}
-  if(S.p[i]){if(!canLay())return;S.sel={kind:'prot',id:S.p[i],slot:i};return render()}return}
- if(d.tfield!=null){const i=+d.tfield;if(!(S.sel&&S.sel.kind==='tok'))return;if(S.sel.col===i){S.sel=null;return render()}if(S.t[i].length>=3){toast('Hier ist kein Platz mehr.');return}if(!canLay())return;if(S.sel.col!=null)S.t[S.sel.col]=S.t[S.sel.col].filter(o=>o.id!==S.sel.id);S.t[i].push({id:S.sel.id,lk:false});S.sel=null;used();return render()}
+  if(S.sel&&S.sel.kind==='prot'){if(S.sel.slot===i){S.sel=null;return render()}const fromTray=S.sel.slot==null;if(!canLay(!fromTray))return;const cur=S.p[i];if(!fromTray){S.p[S.sel.slot]=cur;unlockT(S.sel.slot)}S.p[i]=S.sel.id;unlockT(i);S.sel=null;if(fromTray)used();return render()}
+  if(S.p[i]){if(!canLay(true))return;S.sel={kind:'prot',id:S.p[i],slot:i};return render()}return}
+ if(d.tfield!=null){const i=+d.tfield;if(!(S.sel&&S.sel.kind==='tok'))return;if(S.sel.col===i){S.sel=null;return render()}if(S.t[i].length>=3){toast('Hier ist kein Platz mehr.');return}const fromTray=S.sel.col==null;if(!canLay(!fromTray))return;if(!fromTray)S.t[S.sel.col]=S.t[S.sel.col].filter(o=>o.id!==S.sel.id);S.t[i].push({id:S.sel.id,lk:false});S.sel=null;if(fromTray)used();return render()}
+ if(d.ret!=null){const i=+d.ret;if(S.pl[i]||!canLay(true))return;S.p[i]=null;unlockT(i);S.sel=null;return render()}
  if(d.lab){S.sel=S.sel&&S.sel.id===d.lab?null:{kind:'lab',id:d.lab};return render()}
  if(d.lslot){const key=d.lslot,row=key.replace(/\d$/,'');if(S.labl[key])return;
   if(S.sel&&S.sel.kind==='lab'){if(LBY[S.sel.id].row!==row){el.classList.add('shake');toast('Diese Beschriftung gehört in eine andere Reihe.');return}const cur=S.lab[key];if(S.sel.slot){if(cur)S.lab[S.sel.slot]=cur;else delete S.lab[S.sel.slot]}S.lab[key]=S.sel.id;S.sel=null;return render()}
@@ -375,7 +382,7 @@ function act(a){const T=S.level==='easy'?HE:H;
  if(a==='hints'){const n=Math.min(S.read,13);if(!n)return modal('<h2>Gelesene Hinweise</h2><p>Noch keine Hinweiskarte aufgedeckt.</p>');
   return modal(`<h2>Gelesene Hinweise</h2><p>Nachlesen kostet jeweils <b>0,2 °C</b>.${S.mode==='multi'?' Die Karte liegt auf dem iPad der Person, die sie vorgelesen hat.':''}</p><div class="row">${Array.from({length:n},(_,i)=>`<button data-act="peek${i+1}">Hinweis ${i+1} (Spieler/in ${S.mode==='multi'?owner(i+1):'–'})</button>`).join('')}</div>`)}
  if(a.startsWith('peek')){const n=+a.slice(4);closeModal();if(heat(1))return render();render();return S.mode==='multi'?toast(`Hinweis ${n}: Spieler/in ${owner(n)} deckt die Karte nochmal auf (+0,2 °C).`):modal(`<div class="hcard"><div class="n">Hinweiskarte ${n}</div><p>${T[n]}</p></div>`)}
- if(a==='back'){if(!S.sel)return;if(S.sel.kind==='lab'&&S.sel.slot)delete S.lab[S.sel.slot];if(S.sel.kind==='prot'&&S.sel.slot!=null){S.p[S.sel.slot]=null;used()}if(S.sel.kind==='tok'&&S.sel.col!=null){S.t[S.sel.col]=S.t[S.sel.col].filter(o=>o.id!==S.sel.id);used()}S.sel=null;return render()}
+ if(a==='back'){if(!S.sel)return;if(S.sel.kind==='lab'&&S.sel.slot)delete S.lab[S.sel.slot];if(S.sel.kind==='prot'&&S.sel.slot!=null){S.p[S.sel.slot]=null;unlockT(S.sel.slot)}if(S.sel.kind==='tok'&&S.sel.col!=null){S.t[S.sel.col]=S.t[S.sel.col].filter(o=>o.id!==S.sel.id)}S.sel=null;return render()}
  if(a==='check')return check();
  if(a==='end')return endTurn();
  if(a==='toB'){S.phase='B';return render()}
